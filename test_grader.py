@@ -24,3 +24,11 @@ def test_latex_fractions():
 
 def test_unparsed():
     assert grade(SEED, "I am not sure.")["label"] == "unparsed"
+
+
+
+def test_boxed_latex_z_not_confused_with_objective():
+    text = r"""Z_{\max}=2x_1+3x_2
+\boxed{Z_{\max}=\frac{217}{19}=11.421}
+\boxed{x_1=2.158,\quad x_2=2.368}"""
+    assert grade(FRAC, text)["label"] == "correct"

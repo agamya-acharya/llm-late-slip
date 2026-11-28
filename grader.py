@@ -4,13 +4,16 @@ import sys
 from fractions import Fraction
 
 TOL = Fraction(1, 100)  # tolerance for rounded decimals (fix this rule BEFORE the main run)
-NUM = r"(-?\d+(?:\.\d+)?(?:\s*/\s*\d+)?)"
+# A number or fraction that is NOT followed by a variable, letter, digit or "/"
+NUM = r"(-?\d+(?:\.\d+)?(?:\s*/\s*\d+)?)(?![\d/x(a-z]|\.\d)"
 
 
 def normalise(text):
     t = text.lower()
-    t = t.replace("₁", "1").replace("₂", "2")
-    t = re.sub(r"\\d?frac\{(-?\d+)\}\{(\d+)\}", r"\1/\2", t)
+    t = t.replace("₁", "1").replace("₂", "2").replace("≈", "=")
+    t = re.sub(r"\\d?frac\s*\{\s*(-?\d+)\s*\}\s*\{\s*(\d+)\s*\}", r"\1/\2", t)
+    t = re.sub(r"\\approx", "=", t)
+    t = re.sub(r"\\(?:boxed|text|left|right|quad|qquad|max|cdot|times)", " ", t)
     for ch in "*$\\_{}":
         t = t.replace(ch, "")
     return t
@@ -25,9 +28,9 @@ def parse_response(text):
     """Extract the LAST stated value of x1, x2 and Z from a response."""
     t = normalise(text)
     return {
-        "x1": _last(r"x1\s*[=:]\s*" + NUM, t),
-        "x2": _last(r"x2\s*[=:]\s*" + NUM, t),
-        "z": _last(r"\bz(?:\s*max)?\s*(?:=|:|is)\s*(?:[^=\n]*=\s*)*" + NUM, t),
+        "x1": _last(r"(?<![\w.])x1\s*[=:]\s*" + NUM, t),
+        "x2": _last(r"(?<![\w.])x2\s*[=:]\s*" + NUM, t),
+        "z": _last(r"\bz(?:\s*max)?\s*(?:=|:|\bis\b)\s*(?:[^=\n]*=\s*)*" + NUM, t),
     }
 
 

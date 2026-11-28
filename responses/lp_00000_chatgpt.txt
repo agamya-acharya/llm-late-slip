@@ -1,0 +1,152 @@
+Let's solve the given Linear Programming Problem (LPP) using the Simplex Method, step by step.
+Step 1: Given problem
+Maximize
+\[
+Z=2x_1+3x_2
+\]
+
+Subject to:
+\[
+x_1+5x_2\leq14
+\]
+
+\[
+5x_1+6x_2\leq25
+\]
+
+\[
+x_1,x_2\geq0
+\]
+
+Step 2: Convert into standard form
+Introduce slack variables \(s_1,s_2\).
+\[
+x_1+5x_2+s_1=14
+\]
+
+\[
+5x_1+6x_2+s_2=25
+\]
+
+Objective function:
+\[
+Z-2x_1-3x_2=0
+\]
+
+Step 3: Initial Simplex Table
+Basic	\(x_1\)	\(x_2\)	\(s_1\)	\(s_2\)	RHS
+\(s_1\)	1	5	1	0	14
+\(s_2\)	5	6	0	1	25
+\(C_j-Z_j\)	2	3	0	0	
+
+Entering variable: \(x_2\), because it has the highest positive \(C_j-Z_j=3\).
+Step 4: Find leaving variable
+Calculate the minimum positive ratio:
+Row	RHS / Pivot column
+\(s_1\)	\(14/5=2.8\)
+\(s_2\)	\(25/6=4.167\)
+
+Minimum ratio = 2.8.
+
+Therefore:
+- Entering variable = \(x_2\)
+- Leaving variable = \(s_1\)
+- Pivot element = 5
+Step 5: Perform row operations
+Divide Row 1 by 5:
+\[
+R_1'=\frac{R_1}{5}
+\]
+
+\[
+R_1'=\left[\frac15,\ 1,\ \frac15,\ 0,\ \frac{14}{5}\right]
+\]
+
+Now,
+\[
+R_2'=R_2-6R_1'
+\]
+
+\[
+R_2'=\left[\frac{19}{5},0,-\frac65,1,\frac{41}{5}\right]
+\]
+
+Step 6: Second Simplex Table
+Basic	\(x_1\)	\(x_2\)	\(s_1\)	\(s_2\)	RHS
+\(x_2\)	1/5	1	1/5	0	14/5
+\(s_2\)	19/5	0	-6/5	1	41/5
+\(C_j-Z_j\)	7/5	0	-3/5	0	
+
+Entering variable: \(x_1\), since \(7/5\) is positive.
+Step 7: Find leaving variable
+Row	RHS / Pivot column
+\(x_2\)	\((14/5)/(1/5)=14\)
+\(s_2\)	\((41/5)/(19/5)=41/19\)
+
+Minimum ratio:
+\[
+\frac{41}{19}=2.158
+\]
+
+Therefore:
+- Entering variable = \(x_1\)
+- Leaving variable = \(s_2\)
+- Pivot element = \(19/5\)
+Step 8: Final Simplex Table
+Divide Row 2 by \(19/5\):
+\[
+R_2'=\left[1,0,-\frac6{19},\frac5{19},\frac{41}{19}\right]
+\]
+
+Eliminate \(x_1\) from Row 1:
+\[
+R_1'=R_1-\frac15R_2'
+\]
+
+\[
+R_1'=\left[0,1,\frac5{19},-\frac1{19},\frac{45}{19}\right]
+\]
+
+Final table:
+Basic	\(x_1\)	\(x_2\)	\(s_1\)	\(s_2\)	RHS
+\(x_2\)	0	1	5/19	-1/19	45/19
+\(x_1\)	1	0	-6/19	5/19	41/19
+\(C_j-Z_j\)	0	0	-1/19	-7/19	
+
+Step 9: Optimal solution
+Since all values of \(C_j-Z_j\) are zero or negative, the optimal solution is reached.
+
+Therefore,
+\[
+\boxed{x_1=\frac{41}{19}=2.158}
+\]
+
+\[
+\boxed{x_2=\frac{45}{19}=2.368}
+\]
+
+Calculate maximum Z:
+\[
+Z_{\max}=2x_1+3x_2
+\]
+
+\[
+=2\left(\frac{41}{19}\right)
++3\left(\frac{45}{19}\right)
+\]
+
+\[
+=\frac{82+135}{19}
+\]
+
+Optimal solution
+\[
+\boxed{Z_{\max}=\frac{217}{19}=11.421}
+\]
+
+\[
+\boxed{x_1=2.158,\quad x_2=2.368}
+\]
+
+
+Important exam point: The optimality condition for a maximization problem (using the \(C_j-Z_j\) convention) is that all entries in the final row must be less than or equal to zero.
